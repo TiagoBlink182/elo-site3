@@ -78,3 +78,4 @@ address{font-style:normal;margin-bottom:20px;font-size:18px}.map iframe{width:10
 
 .wa .wa-icon{width:48px;height:48px;object-fit:contain;border-radius:50%}
 @media(max-width:900px){.wa .wa-icon{width:44px;height:44px}}
+@media(max-width:900px){#topo .a3{--s:80px;left:calc(50% - 40px);right:auto;top:-60px}#servicos .a10,#contato .a6{--s:80px;left:calc(50% - 40px);right:auto;top:-40px}#contato .a7{--s:80px;left:calc(50% - 40px);right:auto;bottom:-45px}}
