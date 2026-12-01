@@ -30,13 +30,11 @@ if(ol&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
 }
 const wa=$('.wa');
 if(wa){
-  const targets=$$('a:not(.wa),button,summary,input,select,textarea,iframe,article,li,.note');
-  let scheduled=false;
+  const targets=$$('button,summary,input,select,textarea');
+  let visibilityTimer;
   const updateWaVisibility=()=>{
-    if(scheduled)return;
-    scheduled=true;
-    requestAnimationFrame(()=>{
-      scheduled=false;
+    clearTimeout(visibilityTimer);
+    visibilityTimer=setTimeout(()=>{
       const box=wa.getBoundingClientRect();
       const obscuresControl=targets.some(target=>{
         if(!target.getClientRects().length||getComputedStyle(target).visibility==='hidden')return false;
@@ -44,7 +42,7 @@ if(wa){
         return rect.width>0&&rect.height>0&&box.left<rect.right&&box.right>rect.left&&box.top<rect.bottom&&box.bottom>rect.top;
       });
       wa.classList.toggle('is-obscured',obscuresControl);
-    });
+    },180);
   };
   window.addEventListener('scroll',updateWaVisibility,{passive:true});
   window.addEventListener('resize',updateWaVisibility);
