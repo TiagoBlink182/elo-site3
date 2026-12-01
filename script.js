@@ -17,7 +17,17 @@ bg.onclick=()=>{const o=nav.classList.toggle('open');bg.setAttribute('aria-expan
 $$('#nav a').forEach(a=>a.onclick=()=>{nav.classList.remove('open');bg.setAttribute('aria-expanded',false)});
 // Carrossel "trem" da jornada (loop infinito; desligado se o usuário prefere menos movimento)
 const ol=$('.steps');
-if(ol&&!matchMedia('(prefers-reduced-motion: reduce)').matches){[...ol.children].forEach(li=>{const c=li.cloneNode(true);c.setAttribute('aria-hidden','true');ol.appendChild(c)});ol.classList.add('train')}
+if(ol&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  [...ol.children].forEach(li=>{const c=li.cloneNode(true);c.setAttribute('aria-hidden','true');ol.appendChild(c)});
+  ol.classList.add('train');
+  const trainWrap=ol.parentElement;
+  trainWrap.addEventListener('pointerdown',event=>{
+    if(event.pointerType==='touch')trainWrap.classList.add('is-touching');
+  });
+  const resumeTrain=()=>trainWrap.classList.remove('is-touching');
+  window.addEventListener('pointerup',resumeTrain);
+  window.addEventListener('pointercancel',resumeTrain);
+}
 const wa=$('.wa');
 if(wa){
   const targets=$$('a:not(.wa),button,summary,input,select,textarea,iframe,article,li,.note');
