@@ -80,3 +80,4 @@ address{font-style:normal;margin-bottom:20px;font-size:18px}.map iframe{width:10
 
 @media(max-width:900px){#topo .a3{--s:80px;left:auto;right:4px;top:-40px}#servicos .a10,#contato .a6{--s:80px;left:calc(50% - 40px);right:auto;top:-40px}#contato .a7{--s:80px;left:calc(50% - 40px);right:auto;bottom:-45px}}
 @media(max-width:900px){#contato{padding-bottom:32px}#segmentos{padding-top:44px}#segmentos .a11{--s:140px;right:-70px;bottom:-65px}#segmentos .a16{--s:56px;left:-24px;top:-34px}}
+@media(min-width:901px){#servicos .a10{--s:300px;left:auto;right:-220px;top:-100px;animation-direction:reverse}}
