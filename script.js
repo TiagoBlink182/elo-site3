@@ -1,5 +1,5 @@
 // ===== CONFIGURAÇÃO =====
-const WHATSAPP = "5551989449333";
+const WHATSAPP = "5551998884538";
 const MSG = "Olá! Acessei o site da Elo Segurança do Trabalho e gostaria de conhecer melhor as soluções para minha empresa.";
 // ========================
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
